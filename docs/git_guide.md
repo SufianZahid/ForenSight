@@ -28,7 +28,7 @@ sends, or at <https://github.com/notifications>.
 ### 1.4 Download (clone) the project
 ```bash
 cd Desktop
-git clone https://github.com/<owner>/ForenSight.git
+git clone https://github.com/SufianZahid/ForenSight.git
 cd ForenSight
 ```
 The first push asks you to log in to GitHub in the browser. That is normal.

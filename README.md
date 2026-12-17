@@ -105,7 +105,7 @@ proposal/       the project proposal
 ## 6. Getting started
 
 ```bash
-git clone https://github.com/<owner>/ForenSight.git
+git clone https://github.com/SufianZahid/ForenSight.git
 cd ForenSight
 pip install -r requirements.txt     # light work locally; heavy runs on Colab
 ```
