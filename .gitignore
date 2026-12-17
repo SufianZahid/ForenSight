@@ -1,0 +1,36 @@
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+build/
+dist/
+out/
+*.o
+*.exe
+*.out
+.env
+.vscode/
+.idea/
+data/
+datasets/
+HANDOFF.md
+.claude/settings.local.json
+
+# ForenSight: large or licensed files stay local
+papers/*.pdf
+results/raw/
+features/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+.tmp/
+
+# Personal AI-assistant config (not part of the team project)
+CLAUDE.md
+.claude/
+.claudeignore

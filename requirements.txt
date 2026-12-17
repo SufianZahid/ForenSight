@@ -1,0 +1,18 @@
+# Core ML (on Colab/Kaggle these are mostly preinstalled)
+torch
+torchvision
+open_clip_torch
+
+# Image processing
+pillow
+opencv-python
+numpy
+
+# Evaluation and plots
+scikit-learn
+pandas
+matplotlib
+tqdm
+
+# Literature sheet (tools/build_literature.py)
+openpyxl
