@@ -34,3 +34,6 @@ features/
 CLAUDE.md
 .claude/
 .claudeignore
+
+# Team-internal notes and instructions (not pushed)
+shareable/
