@@ -84,7 +84,10 @@ def main():
     print(f"{len(manifest)} images from {args.manifest}")
 
     # ViT-L/14 with the original OpenAI weights, the backbone Ojha et al. use.
-    model, _, _ = open_clip.create_model_and_transforms("ViT-L-14", pretrained="openai")
+    # The OpenAI weights were trained with QuickGELU; plain "ViT-L-14" uses GELU
+    # and gives slightly wrong features (OpenCLIP warns "QuickGELU mismatch").
+    model, _, _ = open_clip.create_model_and_transforms("ViT-L-14", pretrained="openai",
+                                                        force_quick_gelu=True)
     model = model.to(device).eval()
 
     loader = DataLoader(ManifestImages(manifest["path"], args.data_root),
@@ -102,7 +105,7 @@ def main():
     columns = {name: manifest[name].astype(str).to_numpy() for name in manifest.columns}
     np.savez_compressed(out_path, features=features, **columns)
 
-    info = {"manifest": args.manifest, "num_images": len(manifest), "model": "ViT-L-14 / openai",
+    info = {"manifest": args.manifest, "num_images": len(manifest), "model": "ViT-L-14 / openai, QuickGELU",
             "preprocessing": "center-crop 224 without resize (upscale only if < 224)",
             "versions": library_versions()}
     out_path.with_suffix(".json").write_text(json.dumps(info, indent=2))
