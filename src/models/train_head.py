@@ -87,7 +87,7 @@ def main():
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     config = vars(args) | {"num_train_rows": int(len(train_rows)),
-                           "torch": torch.__version__, "python": platform.python_version()}
+                           "torch": str(torch.__version__), "python": platform.python_version()}
     torch.save({"state_dict": head.state_dict(), "config": config}, out_path)
     out_path.with_suffix(".json").write_text(json.dumps(config, indent=2))
     print(f"Saved {out_path}")

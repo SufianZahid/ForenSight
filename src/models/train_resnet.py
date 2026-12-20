@@ -135,8 +135,8 @@ def main():
     out_dir = Path(args.out_dir)
     (out_dir / "checkpoints").mkdir(parents=True, exist_ok=True)
     (out_dir / "scores").mkdir(parents=True, exist_ok=True)
-    config = vars(args) | {"num_train_images": len(train_table), "torch": torch.__version__,
-                           "torchvision": torchvision.__version__, "python": platform.python_version()}
+    config = vars(args) | {"num_train_images": len(train_table), "torch": str(torch.__version__),
+                           "torchvision": str(torchvision.__version__), "python": platform.python_version()}
     torch.save({"state_dict": model.state_dict(), "config": config},
                out_dir / "checkpoints" / f"{args.name}.pt")
     (out_dir / "checkpoints" / f"{args.name}.json").write_text(json.dumps(config, indent=2))
