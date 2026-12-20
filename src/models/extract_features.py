@@ -102,7 +102,9 @@ def main():
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    columns = {name: manifest[name].astype(str).to_numpy() for name in manifest.columns}
+    # dtype=str gives plain text arrays; newer pandas returns "object" arrays,
+    # which np.load(allow_pickle=False) refuses to read back.
+    columns = {name: np.asarray(manifest[name].astype(str), dtype=str) for name in manifest.columns}
     np.savez_compressed(out_path, features=features, **columns)
 
     info = {"manifest": args.manifest, "num_images": len(manifest), "model": "ViT-L-14 / openai, QuickGELU",
