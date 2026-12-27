@@ -1,1 +1,1 @@
-﻿Put the IMAGE PROCESSING project proposal (PDF/DOCX/MD) and assignment brief here, then run /setup-from-proposal.
+Project proposals. `Updated_Proposal_2026-12-17.pdf` replaces the first version.

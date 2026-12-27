@@ -82,11 +82,39 @@ contributions are visible in the commit history.
 |---|---|
 | 14–20 Dec | Data v0, Model A. **Gate 1 (20 Dec):** Ojha vs. Model A across JPEG levels on small data |
 | 21–27 Dec | Full data, Model B. **Gate 2 (27 Dec):** all main result tables exist, even if rough |
-| 28 Dec–3 Jan | Extensions and report. Results freeze 1 Jan; **course report due 3 Jan 2027** |
+| 28 Dec–1 Jan | **Course report due 29 Dec 2026.** Results freeze for the paper 1 Jan |
 | 4 Jan–8 Feb | Extra experiments, paper writing, review and anonymisation |
 | 11 Feb 2027 | ICIAP 2027 round 1 deadline (round 2 on 15 Apr is the fallback) |
 
-## 5. Repository layout
+## 5. Status and results so far
+
+**Done (Gate 1):** format-matched ProGAN dataset (1,000 real + 1,000 fake images
+for training and the same for testing, 6 versions of each), Ojha baseline,
+CLIP Models A and B, and ResNet-50 A and B, with 3 seeds per trained model.
+
+| Model (ProGAN test) | AP clean | AP at JPEG q40 | Accuracy at q40 |
+|---|---|---|---|
+| Ojha (UnivFD), pretrained | 1.000 | 0.993 | 0.956 |
+| CLIP A (clean training) | 0.999 | 0.962 | 0.886 |
+| CLIP B (clean + JPEG training) | 0.999 | 0.989 | 0.944 |
+| ResNet-50 A (clean training) | 0.972 | 0.870 | 0.721 |
+| ResNet-50 B (clean + JPEG training) | 0.964 | 0.923 | 0.836 |
+
+![AP and accuracy against JPEG quality](results/gate1_jpeg_curves.png)
+
+Full table: [`results/gate1_table.md`](results/gate1_table.md). Raw metrics:
+[`results/gate1_metrics.csv`](results/gate1_metrics.csv).
+
+**Limits of these results:** one generator only (ProGAN, in both training and
+test), and Model B is tested on the same JPEG levels it was trained on.
+
+**Not done yet:** unseen generators, resize and multi-pass degradations, real
+platform re-uploads, the format-bias comparison, and bootstrap confidence intervals.
+
+The image dataset and the trained checkpoints are stored as private Kaggle
+datasets (`forensight-gate1-v0`, `forensight-models-v0`); access on request.
+
+## 6. Repository layout
 
 ```
 src/
@@ -102,7 +130,7 @@ data/           datasets (local only, never committed: too large)
 proposal/       the project proposal
 ```
 
-## 6. Getting started
+## 7. Getting started
 
 ```bash
 git clone https://github.com/SufianZahid/ForenSight.git
@@ -114,7 +142,7 @@ On Colab, open a notebook from `notebooks/`, select **Runtime → GPU**, then ru
 the cells. Datasets are never committed; each script documents where to
 download its data.
 
-## 7. References
+## 8. References
 
 The full reading list (19 papers with authors, year, venue, method, key
 findings and relevance) is in

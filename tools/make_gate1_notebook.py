@@ -1,6 +1,6 @@
 """Build notebooks/gate1_train_eval.ipynb with the repo scripts embedded.
 
-The repo is private, so Kaggle cannot clone it: the notebook carries copies of
+The notebook runs on its own, without cloning the repo: it carries copies of
 src/models/*.py and src/evaluation/evaluate.py as %%writefile cells.
 Edit those scripts, then rebuild:
     python tools/make_gate1_notebook.py

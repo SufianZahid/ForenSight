@@ -83,7 +83,8 @@ def plot_curves(metrics, out_path):
         for side in ["top", "right"]:
             ax.spines[side].set_visible(False)
     axes[0].set_ylabel("score (higher is better)")
-    axes[1].legend(frameon=False, fontsize=9, loc="lower left")
+    axes[1].legend(frameon=False, fontsize=9, loc="lower left",
+                   handlelength=4)  # long enough to tell dashed (A) from solid (B)
     fig.suptitle("Gate 1: detector performance vs JPEG compression "
                  "(ProGAN test, mean of 3 seeds, band = +-1 std)", fontsize=11)
     fig.savefig(out_path, dpi=200)
